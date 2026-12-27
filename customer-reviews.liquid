@@ -1,0 +1,23 @@
+<section class="section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.subheading != blank -%}<p>{{ section.settings.subheading | escape }}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.app_embed_note != blank -%}
+      <p style="text-align:center;color:var(--color-grey);font-size:0.95rem;">{{ section.settings.app_embed_note | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Reviews" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Connect your Shopify reviews app block in the Theme Editor to display verified buyer feedback." },
+    { "type": "text", "id": "app_embed_note", "label": "Fallback message", "default": "Verified reviews will appear automatically once your review app is connected." }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Customer Reviews" }]
+}
+{% endschema %}

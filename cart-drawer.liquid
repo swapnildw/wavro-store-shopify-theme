@@ -1,0 +1,22 @@
+<div id="CartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+  <div class="cart-drawer__overlay" data-close-cart></div>
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h3 style="font-size:1.1rem;">{{ 'sections.cart.title' | t }}</h3>
+      <button type="button" class="icon-btn" data-close-cart aria-label="Close bag">{% render 'icon', icon: 'close' %}</button>
+    </div>
+    <div id="CartDrawerBody" class="cart-drawer__body">
+      {%- if cart.item_count == 0 -%}<p style="color:var(--color-grey);padding:1.5rem 0;">{{ 'sections.cart.empty' | t }}</p>{%- endif -%}
+    </div>
+    <div class="cart-drawer__footer">
+      <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:1rem;">
+        <span>{{ 'sections.cart.subtotal' | t }}</span>
+        <span id="CartDrawerSubtotal">{{ cart.total_price | money }}</span>
+      </div>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn--primary btn--full">{{ 'sections.cart.checkout' | t }}</button>
+      </form>
+      <a href="{{ routes.cart_url }}" style="display:block;text-align:center;margin-top:0.75rem;font-size:0.85rem;text-decoration:underline;">View Full Bag</a>
+    </div>
+  </div>
+</div>

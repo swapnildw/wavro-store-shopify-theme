@@ -1,0 +1,16 @@
+<section class="section-padding">
+  <div class="container" style="max-width:820px;text-align:center;">
+    <h2 style="font-size:clamp(1.8rem,3.5vw,2.75rem);margin-bottom:1rem;">{{ section.settings.heading | escape }}</h2>
+    <p style="font-size:1.05rem;color:var(--color-grey);">{{ section.settings.description | escape }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Brand Introduction",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for Better Drives." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "WAVRO STORE brings together practical automotive accessories designed to improve everyday driving comfort, convenience and vehicle care." }
+  ],
+  "presets": [{ "name": "Brand Introduction" }]
+}
+{% endschema %}

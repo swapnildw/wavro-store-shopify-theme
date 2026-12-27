@@ -1,0 +1,133 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "WAVRO Luxury Automotive",
+    "theme_version": "1.0.0",
+    "theme_author": "WAVRO STORE",
+    "theme_documentation_url": "https://wavrostore.com",
+    "theme_support_url": "https://wavrostore.com/pages/contact"
+  },
+  {
+    "name": "Brand & Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 80,
+        "max": 240,
+        "step": 10,
+        "default": 150,
+        "unit": "px",
+        "label": "Desktop logo width"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Recommended 32x32px PNG"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary_black",
+        "label": "Primary Black",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_ivory_bg",
+        "label": "Ivory Background",
+        "default": "#F5F2EA"
+      },
+      {
+        "type": "color",
+        "id": "color_sage_accent",
+        "label": "Sage Green Accent",
+        "default": "#91A98B"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "White",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary_grey",
+        "label": "Secondary Grey",
+        "default": "#777777"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "default": "plus_jakarta_sans_n6",
+        "label": "Heading font"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "inter_n4",
+        "label": "Body font"
+      }
+    ]
+  },
+  {
+    "name": "Store Policies & Messaging",
+    "settings": [
+      {
+        "type": "text",
+        "id": "shipping_note",
+        "label": "Default shipping message",
+        "default": "Shipping calculated at checkout. Available across India."
+      },
+      {
+        "type": "text",
+        "id": "replacement_note",
+        "label": "Default replacement message",
+        "default": "Check our Replacement Policy for eligibility on damaged or defective deliveries."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cod_note",
+        "label": "Show Cash on Delivery availability note",
+        "default": false,
+        "info": "Enable only if Cash on Delivery is active in your Shopify Payments & Shipping settings."
+      },
+      {
+        "type": "text",
+        "id": "cod_note_text",
+        "label": "COD note text",
+        "default": "Cash on Delivery availability is confirmed at checkout."
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "Facebook URL"
+      }
+    ]
+  }
+]

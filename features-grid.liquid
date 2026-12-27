@@ -1,0 +1,43 @@
+<section class="section-padding" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="grid grid--4">
+      {%- for block in section.blocks -%}
+        <div class="feature-card" {{ block.shopify_attributes }}>
+          <div class="feature-card__icon">{% render 'icon', icon: block.settings.icon %}</div>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Why Choose WAVRO STORE",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "sparkles", "label": "Sparkles" }, { "value": "compass", "label": "Compass" }, { "value": "shield", "label": "Shield" }, { "value": "headset", "label": "Headset" }], "default": "shield" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Carefully Selected Products" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "Practical accessories chosen for everyday cabin utility." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Choose WAVRO STORE",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "sparkles", "title": "Carefully Selected Products", "text": "Curated interior comfort and utility essentials." } },
+        { "type": "feature", "settings": { "icon": "compass", "title": "Everyday Driving Convenience", "text": "Designed for Indian commutes, highways, and daily routines." } },
+        { "type": "feature", "settings": { "icon": "shield", "title": "Secure Checkout", "text": "Protected by Shopify native checkout infrastructure." } },
+        { "type": "feature", "settings": { "icon": "headset", "title": "Customer Support", "text": "Responsive assistance for orders and replacement requests." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card__media">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" width="600" height="600">
+    {%- endif -%}
+  </a>
+  <div class="product-card__body">
+    <a href="{{ product.url }}" class="product-card__title">{{ product.title }}</a>
+    <div class="product-card__price">
+      <span>{{ product.price | money }}</span>
+      {%- if product.compare_at_price > product.price -%}<span class="price-compare">{{ product.compare_at_price | money }}</span>{%- endif -%}
+    </div>
+    <div class="product-card__actions">
+      {%- if product.available -%}
+        <form method="post" action="{{ routes.cart_add_url }}" data-ajax-cart>
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="btn btn--primary btn--full" style="padding:0.7rem 1rem;font-size:0.75rem;">{{ 'products.product.add_to_cart' | t }}</button>
+        </form>
+      {%- else -%}
+        <a href="{{ product.url }}" class="btn btn--outline btn--full" style="padding:0.7rem 1rem;font-size:0.75rem;">{{ 'products.product.sold_out' | t }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

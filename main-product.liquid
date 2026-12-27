@@ -1,0 +1,102 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<section class="section-padding">
+  <div class="container product-layout">
+    <div class="product-gallery">
+      {%- if product.featured_image -%}
+        <div class="product-gallery__main">
+          <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="1000" height="1000">
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="product-info">
+      <h1 class="product-info__title">{{ product.title }}</h1>
+      <div class="product-info__price">
+        <span>{{ current_variant.price | money }}</span>
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span class="price-compare">{{ current_variant.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+
+      <p style="font-size:0.9rem;color:var(--color-grey);margin-bottom:1.25rem;">
+        {%- if current_variant.available -%}In stock{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+      </p>
+
+      {%- form 'product', product, data-ajax-cart: '' -%}
+        {%- unless product.has_only_default_variant -%}
+          <div class="product-form__row">
+            <label for="ProductVariantSelect" class="product-form__label">Option</label>
+            <select name="id" id="ProductVariantSelect" class="form-control">
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                  {{ variant.title }} &mdash; {{ variant.price | money }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- endunless -%}
+
+        <div class="product-form__row">
+          <label for="ProductQuantity" class="product-form__label">{{ 'products.product.quantity' | t }}</label>
+          <input type="number" id="ProductQuantity" name="quantity" value="1" min="1" class="form-control" style="max-width:120px;">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1.25rem;">
+          <button type="submit" class="btn btn--primary btn--full" {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+          {{ form | payment_button }}
+        </div>
+      {%- endform -%}
+
+      <div style="margin-top:1.75rem;color:var(--color-grey);font-size:0.95rem;">{{ product.description }}</div>
+
+      <div class="product-accordions" style="margin-top:2rem;">
+        <details open>
+          <summary>Shipping Information</summary>
+          <div class="accordion-body">
+            {{ settings.shipping_note }}
+            {%- if settings.show_cod_note -%}<br>{{ settings.cod_note_text }}{%- endif -%}
+          </div>
+        </details>
+        <details>
+          <summary>Replacement Policy</summary>
+          <div class="accordion-body">{{ settings.replacement_note }}</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sticky-atc">
+  <div>
+    <div style="font-weight:600;font-size:0.95rem;">{{ product.title | truncate: 28 }}</div>
+    <div style="font-size:0.85rem;color:var(--color-grey);">{{ current_variant.price | money }}</div>
+  </div>
+  <form method="post" action="{{ routes.cart_add_url }}" data-ajax-cart>
+    <input type="hidden" name="id" value="{{ current_variant.id }}">
+    <button type="submit" class="btn btn--primary" style="padding:0.7rem 1.25rem;font-size:0.75rem;" {% unless current_variant.available %}disabled{% endunless %}>
+      {{ 'products.product.add_to_cart' | t }}
+    </button>
+  </form>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ current_variant.price | divided_by: 100.0 | json }},
+    "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}"
+  }
+}
+</script>
+{% schema %}
+{ "name": "Product Information", "settings": [] }
+{% endschema %}

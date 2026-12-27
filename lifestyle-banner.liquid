@@ -1,0 +1,23 @@
+<section class="hero" style="min-height:58vh;">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 1920 }}" alt="{{ section.settings.heading | escape }}" class="hero__media" loading="lazy" width="1920" height="1080">
+  {%- endif -%}
+  <div class="container hero__content">
+    <h2 class="hero__title" style="font-size:clamp(2rem,4vw,3.25rem);">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn--light">{{ section.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lifestyle Banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Make Every Journey Better." },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "SHOP NOW" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" }
+  ],
+  "presets": [{ "name": "Lifestyle Banner" }]
+}
+{% endschema %}

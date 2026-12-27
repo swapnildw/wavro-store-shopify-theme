@@ -1,0 +1,26 @@
+<section class="hero">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 1920 }}" alt="{{ section.settings.heading | escape }}" class="hero__media" width="1920" height="1080">
+  {%- endif -%}
+  <div class="container hero__content">
+    {%- if section.settings.eyebrow != blank -%}<span class="hero__eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+    <h1 class="hero__title">{{ section.settings.heading | escape }}</h1>
+    <p class="hero__subtitle">{{ section.settings.subheading | escape }}</p>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn--light">{{ section.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WAVRO STORE — INDIA" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Upgrade Every Drive." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Discover smarter accessories for comfort, convenience and everyday driving." },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "EXPLORE COLLECTION" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" }
+  ]
+}
+{% endschema %}

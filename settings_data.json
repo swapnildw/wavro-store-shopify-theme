@@ -1,0 +1,16 @@
+{
+  "current": {
+    "logo_width": 150,
+    "color_primary_black": "#111111",
+    "color_ivory_bg": "#F5F2EA",
+    "color_sage_accent": "#91A98B",
+    "color_white": "#FFFFFF",
+    "color_secondary_grey": "#777777",
+    "type_heading_font": "plus_jakarta_sans_n6",
+    "type_body_font": "inter_n4",
+    "shipping_note": "Shipping calculated at checkout. Available across India.",
+    "replacement_note": "Review our Replacement Policy for eligible damaged or defective items.",
+    "show_cod_note": false,
+    "cod_note_text": "Cash on Delivery availability is confirmed at checkout."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "featured_collections": {
+      "type": "featured-collections",
+      "settings": {}
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {}
+    },
+    "brand_intro": {
+      "type": "brand-intro",
+      "settings": {}
+    },
+    "features": {
+      "type": "features-grid",
+      "settings": {}
+    },
+    "lifestyle": {
+      "type": "lifestyle-banner",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "customer-reviews",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collections",
+    "featured_products",
+    "brand_intro",
+    "features",
+    "lifestyle",
+    "reviews",
+    "newsletter"
+  ]
+}
